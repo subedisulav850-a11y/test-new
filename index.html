@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Code Generator</title>
+</head>
+<body>
+
+<script>
+  const ADMIN_PASSWORD = "ADMIN123"; // CHANGE THIS
+  const pass = prompt("Enter admin password:");
+
+  if (pass !== ADMIN_PASSWORD) {
+    document.body.innerHTML = "<h2>❌ Access Denied</h2>";
+    throw new Error("Unauthorized");
+  }
+</script>
+
+<h2>🎟 Redeem Code Generator</h2>
+
+<button onclick="generateCode()">Generate Code</button>
+<p id="result"></p>
+
+<script>
+function generateCode() {
+  fetch("/api/generate")
+    .then(res => res.json())
+    .then(data => {
+      document.getElementById("result").innerHTML =
+        "<b>CODE:</b> " + data.code;
+    });
+}
+</script>
+
+</body>
+</html>
